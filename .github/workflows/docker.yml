@@ -63,7 +63,10 @@ jobs:
             docker run --rm -v "${{ github.workspace }}/python:/opt/fpdf2" ${{ env.IMAGE_NAME }}:test-python example.py
             ls -la python/*.pdf
           else
-            docker run --rm ${{ env.IMAGE_NAME }}:test-go --help || docker run --rm --entrypoint "" ${{ env.IMAGE_NAME }}:test-go ls -la
+            mkdir -p /tmp/go-test
+            echo '{"project": "CI Smoke Test", "test": "json file"}' > /tmp/go-test/test.json
+            docker run --rm -v "/tmp/go-test:/data" -w /data ${{ env.IMAGE_NAME }}:test-go
+            ls -la /tmp/go-test/*.pdf
           fi
 
 
