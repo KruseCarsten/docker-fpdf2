@@ -60,12 +60,12 @@ jobs:
       - name: Run smoke test (${{ matrix.variant }})
         run: |
           if [ "${{ matrix.variant }}" = "python" ]; then
-            docker run --rm -v "${{ github.workspace }}/python:/app" -w /app ${{ env.IMAGE_NAME }}:test-python \
-              python -c "from fpdf import FPDF; pdf = FPDF(); pdf.add_page(); pdf.set_font('Helvetica', size=12); pdf.cell(text='CI OK'); pdf.output('ci_test.pdf')"
-            test -f python/ci_test.pdf
+            docker run --rm -v "${{ github.workspace }}/python:/opt/fpdf2" ${{ env.IMAGE_NAME }}:test-python example.py
+            ls -la python/*.pdf
           else
             docker run --rm ${{ env.IMAGE_NAME }}:test-go --help || docker run --rm --entrypoint "" ${{ env.IMAGE_NAME }}:test-go ls -la
           fi
+
 
       - name: Log in to Docker Hub
         if: github.event_name == 'release' || github.event_name == 'schedule'
