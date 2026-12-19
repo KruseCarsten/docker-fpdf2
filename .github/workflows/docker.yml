@@ -64,10 +64,11 @@ jobs:
             ls -la python/*.pdf
           else
             mkdir -p /tmp/go-test
-            echo '{"project": "CI Smoke Test", "test": "json file"}' > /tmp/go-test/test.json
-            docker run --rm -v "/tmp/go-test:/data" -w /data ${{ env.IMAGE_NAME }}:test-go
-            ls -la /tmp/go-test/*.pdf
+            echo '{"project": "CI Smoke Test", "parameters": {"p_max_kw": 500, "cos_phi": 0.95}}' > /tmp/go-test/test_config.json
+            docker run --rm -v "/tmp/go-test:/data" -w /data ${{ env.IMAGE_NAME }}:test-go test_config.json
+            test -f /tmp/go-test/test_config.pdf
           fi
+
 
 
       - name: Log in to Docker Hub
